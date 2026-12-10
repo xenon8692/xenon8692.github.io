@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>91次元动漫网页_二次元动漫资源导航平台_动漫社区追番入口</title>
+<meta name="description" content="91次元动漫网页是专注二次元动漫内容的导航与社区平台，提供新番追更指南、经典动画赏析、动漫资讯与同好交流入口，帮助动漫爱好者一站直达心仪次元。">
+<meta name="keywords" content="91次元动漫网页,二次元动漫资源导航,动漫社区追番入口">
+<meta name="author" content="91次元动漫网页">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#4c6fff;
+  --brand-deep:#2a3fb8;
+  --accent:#ff6b9d;
+  --accent-soft:#ffe3ec;
+  --ink:#1c2138;
+  --ink-soft:#4a5169;
+  --line:#e2e6f3;
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --ok:#22a06b;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(42,63,184,.10);
+  --shadow-hover:0 16px 40px rgba(42,63,184,.20);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--ink);line-height:1.8;font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,247,255,.86);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:1180px;margin:0 auto;padding:.7rem 1.2rem;
+  display:flex;align-items:center;gap:1.2rem;
+}
+.logo{
+  font-size:1.28rem;font-weight:800;letter-spacing:.5px;
+  color:var(--brand-deep);display:flex;align-items:center;gap:.5rem;white-space:nowrap;
+}
+.logo-mark{
+  width:34px;height:34px;border-radius:11px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  display:grid;place-items:center;color:#fff;font-size:.92rem;font-weight:800;
+  box-shadow:0 6px 14px rgba(76,111,255,.35);
+}
+.nav-list{display:flex;gap:.35rem;margin-left:auto;align-items:center}
+.nav-list a{
+  padding:.45rem .8rem;border-radius:10px;font-size:.94rem;color:var(--ink-soft);
+  font-weight:500;transition:.22s;display:inline-block;
+}
+.nav-list a:hover,.nav-list a:focus-visible{background:#e8ecff;color:var(--brand-deep)}
+.nav-toggle{
+  margin-left:auto;display:none;width:44px;height:44px;border-radius:12px;
+  background:var(--card);border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:5px;
+}
+.nav-toggle span{display:block;width:20px;height:2px;background:var(--brand-deep);border-radius:2px;transition:.25s}
+.nav-toggle[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#eef1ff 0%,#f9f2ff 55%,#eaf6ff 100%);
+  padding:4.2rem 1.2rem 4.6rem;
+}
+.hero::before{
+  content:"";position:absolute;width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle,rgba(76,111,255,.20),transparent 68%);
+  top:-220px;right:-140px;
+}
+.hero::after{
+  content:"";position:absolute;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,107,157,.20),transparent 68%);
+  bottom:-200px;left:-120px;
+}
+.hero-inner{
+  max-width:1180px;margin:0 auto;position:relative;z-index:1;
+  display:grid;grid-template-columns:1.15fr .85fr;gap:2.6rem;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;
+  color:var(--brand-deep);background:#e4e9ff;border:1px solid #d2daff;
+  padding:.32rem .85rem;border-radius:999px;margin-bottom:1.1rem;
+}
+.hero h1{
+  font-size:clamp(1.75rem,4vw,2.9rem);line-height:1.3;font-weight:800;
+  letter-spacing:-.5px;margin-bottom:1rem;
+}
+.hero h1 em{
+  font-style:normal;background:linear-gradient(120deg,var(--brand),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{font-size:1.03rem;color:var(--ink-soft);max-width:36rem;margin-bottom:1.6rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;transition:.24s;
+}
+.btn-primary{background:linear-gradient(135deg,var(--brand),var(--brand-deep));color:#fff;box-shadow:0 10px 22px rgba(76,111,255,.32)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 28px rgba(76,111,255,.42)}
+.btn-ghost{background:#fff;border:1.5px solid #d3dbff;color:var(--brand-deep)}
+.btn-ghost:hover{background:#eef1ff;border-color:var(--brand)}
+.hero-stats{display:flex;gap:1.9rem;margin-top:2.1rem;flex-wrap:wrap}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-deep);font-weight:800;line-height:1.2}
+.hero-stats div span{font-size:.83rem;color:var(--ink-soft)}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:22px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;
+  border:5px solid #fff;
+}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-14px;background:#fff;border-radius:14px;
+  padding:.7rem 1rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.6rem;font-size:.85rem;font-weight:600;
+}
+.hero-badge i{font-style:normal;font-size:1.15rem}
+
+/* ---------- sections ---------- */
+.section{max-width:1180px;margin:0 auto;padding:3.6rem 1.2rem}
+.section-head{margin-bottom:2.1rem;max-width:44rem}
+.section-tag{
+  font-size:.8rem;font-weight:700;letter-spacing:2px;color:var(--accent);
+  text-transform:uppercase;display:block;margin-bottom:.4rem;
+}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);font-weight:800;letter-spacing:-.3px;line-height:1.35}
+.section-head p{color:var(--ink-soft);margin-top:.55rem;font-size:.96rem}
+
+/* cards grid */
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.4rem}
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:1.6rem}
+
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .26s,box-shadow .26s,border-color .26s;
+  display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover);border-color:#c9d4ff}
+.card-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#dfe5fb}
+.card-media img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .card-media img{transform:scale(1.06)}
+.card-tag{
+  position:absolute;top:.7rem;left:.7rem;background:rgba(255,255,255,.94);
+  color:var(--brand-deep);font-size:.74rem;font-weight:700;padding:.24rem .7rem;border-radius:999px;
+  box-shadow:0 4px 10px rgba(0,0,0,.10);
+}
+.card-body{padding:1.1rem 1.15rem 1.25rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.card-body h3{font-size:1.05rem;font-weight:700;line-height:1.5}
+.card-body p{font-size:.9rem;color:var(--ink-soft);flex:1}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:.35rem}
+.meta{font-size:.8rem;color:#8089a0}
+.card-actions{display:flex;gap:.45rem}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.28rem;font-size:.8rem;font-weight:600;
+  padding:.3rem .62rem;border-radius:9px;background:#f0f3ff;color:var(--brand-deep);transition:.2s;
+}
+.icon-btn:hover{background:#dde4ff}
+.icon-btn.active{background:var(--accent-soft);color:#c72f66}
+.icon-btn.liked{background:#ffe3ec;color:#d6336c}
+
+/* filter chips */
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.6rem}
+.chip{
+  padding:.42rem 1rem;border-radius:999px;border:1.5px solid #d8def6;background:#fff;
+  font-size:.86rem;font-weight:600;color:var(--ink-soft);transition:.2s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-deep)}
+.chip.active{background:var(--brand-deep);border-color:var(--brand-deep);color:#fff;box-shadow:0 8px 18px rgba(42,63,184,.28)}
+.hidden-card{display:none!important}
+
+/* list rows */
+.info-list{display:grid;gap:1rem}
+.info-row{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.15rem 1.3rem;
+  display:grid;grid-template-columns:auto 1fr auto;gap:1.1rem;align-items:center;transition:.24s;
+}
+.info-row:hover{border-color:#c9d4ff;box-shadow:var(--shadow)}
+.info-num{
+  width:44px;height:44px;border-radius:13px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#eef1ff,#e2e8ff);color:var(--brand-deep);font-weight:800;font-size:1rem;
+}
+.info-row h3{font-size:1rem;font-weight:700;margin-bottom:.15rem}
+.info-row p{font-size:.87rem;color:var(--ink-soft)}
+.pill{
+  font-size:.76rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;
+  background:#e9f8f0;color:var(--ok);white-space:nowrap;
+}
+
+/* stats band */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),#5a3fc8 60%,#8b45b8);color:#fff;
+  border-radius:22px;padding:2.6rem 1.8rem;margin:0 auto;max-width:1140px;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1.6rem;text-align:center;
+}
+.band strong{display:block;font-size:2rem;font-weight:800;line-height:1.2}
+.band span{font-size:.88rem;opacity:.86}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:13px;margin-bottom:.85rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1.05rem 1.25rem;font-weight:700;font-size:.98rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;transition:.2s;
+}
+.faq-q:hover{background:#f6f8ff}
+.faq-q .arrow{transition:transform .3s;color:var(--brand);font-size:1.1rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;padding:0 1.25rem}
+.faq-a p{padding-bottom:1.1rem;font-size:.92rem;color:var(--ink-soft)}
+
+/* copy / share */
+.tool-bar{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem}
+.tool-btn{
+  display:inline-flex;align-items:center;gap:.42rem;padding:.6rem 1.15rem;border-radius:11px;
+  background:#fff;border:1.5px solid #d8def6;font-size:.88rem;font-weight:600;color:var(--ink-soft);transition:.2s;
+}
+.tool-btn:hover{border-color:var(--brand);color:var(--brand-deep);background:#f6f8ff}
+.tool-btn.done{background:#e9f8f0;border-color:#9fe0c0;color:var(--ok)}
+
+/* footer */
+.site-footer{background:#151a2e;color:#c3cae0;padding:3.2rem 1.2rem 1.6rem;margin-top:2rem}
+.footer-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2rem}
+.footer-brand .logo{color:#fff;margin-bottom:.7rem}
+.footer-brand p{font-size:.88rem;color:#9aa3bd;max-width:26rem}
+.footer-col h4{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:.85rem}
+.footer-col li{margin-bottom:.5rem}
+.footer-col a{font-size:.87rem;color:#9aa3bd;transition:.2s}
+.footer-col a:hover{color:#fff}
+.footer-bottom{
+  max-width:1180px;margin:2.2rem auto 0;padding-top:1.3rem;border-top:1px solid #262e4a;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:.7rem;font-size:.82rem;color:#7d86a3;
+}
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.3rem;width:46px;height:46px;border-radius:14px;
+  background:var(--brand-deep);color:#fff;display:grid;place-items:center;font-size:1.15rem;
+  box-shadow:0 10px 22px rgba(42,63,184,.4);opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+.to-top:hover{background:var(--brand);transform:translateY(-3px)}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1c2138;color:#fff;padding:.75rem 1.4rem;border-radius:12px;font-size:.9rem;font-weight:600;
+  box-shadow:0 14px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(21,26,46,.55);backdrop-filter:blur(3px);
+  display:grid;place-items:center;padding:1.2rem;z-index:300;opacity:0;pointer-events:none;transition:.25s;
+}
+.modal-mask.show{opacity:1;pointer-events:auto}
+.modal{
+  background:#fff;border-radius:18px;max-width:520px;width:100%;padding:1.9rem 1.7rem;
+  transform:translateY(14px);transition:.25s;box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal-mask.show .modal{transform:translateY(0)}
+.modal h3{font-size:1.18rem;font-weight:800;margin-bottom:.6rem}
+.modal p{font-size:.92rem;color:var(--ink-soft);margin-bottom:1.1rem}
+.modal .btn{width:100%}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:2rem}
+  .hero-visual{max-width:520px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-list{
+    position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;gap:0;padding:.6rem 1.2rem 1rem;
+    box-shadow:0 14px 26px rgba(42,63,184,.10);
+    display:none;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.75rem .6rem;border-radius:8px}
+  .header-inner{position:relative}
+  .hero{padding:2.8rem 1.1rem 3.4rem}
+  .hero-stats{gap:1.3rem}
+  .section{padding:2.6rem 1.1rem}
+  .info-row{grid-template-columns:auto 1fr;row-gap:.5rem}
+  .info-row .pill{grid-column:2;justify-self:start}
+  .footer-inner{grid-template-columns:1fr;gap:1.6rem}
+  .band{padding:2rem 1.2rem}
+}
+@media (max-width:480px){
+  .hero h1{font-size:1.6rem}
+  .grid-3{grid-template-columns:1fr}
+  .btn{width:100%}
+  .hero-actions{gap:.6rem}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="logo" aria-label="91次元动漫网页首页">
+      <span class="logo-mark" aria-hidden="true">91</span>91次元动漫网页
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav aria-label="主导航">
+      <ul class="nav-list" id="navList">
+        <li><a href="#intro">次元简介</a></li>
+        <li><a href="#channels">资源频道</a></li>
+        <li><a href="#weekly">本周追击</a></li>
+        <li><a href="#guide">追番指南</a></li>
+        <li><a href="#faq">常见问答</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">◆ 二次元爱好者的日常入口</span>
+        <h1>91次元动漫网页，<em>让每一次追番都顺畅抵达</em></h1>
+        <p class="lead">从新番日历到经典补番，从社区讨论到作品解析，91次元动漫网页把散落在各个角落的二次元内容整理成一条清晰的路径，让你少走弯路，把时间留给真正好看的动画。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#channels">浏览资源频道</a>
+          <a class="btn btn-ghost" href="#weekly">查看本周追击</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1260+</strong><span>收录动画条目</span></div>
+          <div><strong>38</strong><span>持续更新的专题</span></div>
+          <div><strong>4.9</strong><span>社区同好评分</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=900&q=70" alt="91次元动漫网页首页视觉：明亮的动漫风格插画场景" width="900" height="675" loading="eager">
+        <div class="hero-badge"><i aria-hidden="true">✦</i>每日更新 · 次元不迷路</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" id="intro">
+    <div class="section-head">
+      <span class="section-tag">ABOUT</span>
+      <h2>91次元动漫网页是什么</h2>
+      <p>一个围绕动漫内容做整理、做解释、做连接的平台，而不是简单堆砌链接的目录页。</p>
+    </div>
+    <div class="grid-2">
+      <article class="card">
+        <div class="card-body">
+          <h3>把杂乱的信息流变成可阅读的线索</h3>
+          <p>很多人打开浏览器后的第一件事，是寻找下一部要看的动画。91次元动漫网页做的事情，是把新番表、主题专题、评分口碑和播放渠道整理到同一条线索上，让你从感兴趣的关键词出发，就能顺着线索找到作品、找到讨论、找到更适合自己的观看顺序。</p>
+          <p>我们更关注内容之间的关联：一部作品和它的原作漫画、续作计划、同人创作之间到底是什么关系，这些细节才决定了一次追番体验是否完整。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <h3>为不同阶段的动漫爱好者设计</h3>
+          <p>刚入坑的新人需要一份清晰的入门清单，资深观众需要更细的作品解析和冷门推荐，而创作者更在意同好之间的交流氛围。91次元动漫网页用不同的频道把这些需求分开呈现，避免信息混杂。</p>
+          <p>无论你是想补完一个经典系列，还是只想在通勤路上找一部轻松治愈的短片动画，都能在这里快速定位到合适的方向，再决定是否深入。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHANNELS with filter -->
+  <section class="section" id="channels">
+    <div class="section-head">
+      <span class="section-tag">CHANNELS</span>
+      <h2>资源频道 · 按兴趣筛选你的下一站</h2>
+      <p>点击标签可以筛选频道内容，每个频道都对应一类具体的观看需求。</p>
+    </div>
+
+    <div class="chips" id="chipGroup" role="group" aria-label="频道标签筛选">
+      <button class="chip active" data-filter="all">全部频道</button>
+      <button class="chip" data-filter="new">新番追击</button>
+      <button class="chip" data-filter="classic">经典补番</button>
+      <button class="chip" data-filter="heal">治愈日常</button>
+      <button class="chip" data-filter="action">热血战斗</button>
+    </div>
+
+    <div class="grid-3" id="channelGrid">
+      <article class="card" data-cat="new">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1611457194403-d3aca4cf9d11?auto=format&fit=crop&w=800&q=70" alt="新番追击频道配图：动漫风格的夜景城市街道" width="800" height="500" loading="lazy">
+          <span class="card-tag">新番追击</span>
+        </div>
+        <div class="card-body">
+          <h3>新番追击频道</h3>
+          <p>按季度整理即将开播与正在更新的动画作品，标注制作公司、原作类型与更新节奏，帮助你在开播前就判断哪些值得放进追番列表。</p>
+          <div class="card-foot">
+            <span class="meta">更新于 2026/12/01</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="128" aria-label="为新番追击频道点赞"><span aria-hidden="true">♡</span> <span class="like-num">128</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="classic">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1541562232579-512a21360020?auto=format&fit=crop&w=800&q=70" alt="经典补番频道配图：老式电视与动画手绘氛围" width="800" height="500" loading="lazy">
+          <span class="card-tag">经典补番</span>
+        </div>
+        <div class="card-body">
+          <h3>经典补番频道</h3>
+          <p>把那些被反复提及却始终没看的经典作品拆解成可执行清单，按年代与题材分组，并提供观看顺序建议，降低补番的决策成本。</p>
+          <div class="card-foot">
+            <span class="meta">更新于 2026/11/26</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="96" aria-label="为经典补番频道点赞"><span aria-hidden="true">♡</span> <span class="like-num">96</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="heal">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=70" alt="治愈日常频道配图：星空下的安静山野场景" width="800" height="500" loading="lazy">
+          <span class="card-tag">治愈日常</span>
+        </div>
+        <div class="card-body">
+          <h3>治愈日常频道</h3>
+          <p>收录节奏舒缓、情绪温和的作品，适合下班后或周末放松时观看，每一部都附有一段简短的情绪说明，先看简介再决定是否打开。</p>
+          <div class="card-foot">
+            <span class="meta">更新于 2026/11/30</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="154" aria-label="为治愈日常频道点赞"><span aria-hidden="true">♡</span> <span class="like-num">154</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="action">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1560972550-aba3456b5564?auto=format&fit=crop&w=800&q=70" alt="热血战斗频道配图：充满力量感的动漫角色剪影" width="800" height="500" loading="lazy">
+          <span class="card-tag">热血战斗</span>
+        </div>
+        <div class="card-body">
+          <h3>热血战斗频道</h3>
+          <p>聚焦战斗作画与分镜表现，从制作阵容到关键场面逐一标注，适合更在意画面张力与打斗设计的观众深入浏览。</p>
+          <div class="card-foot">
+            <span class="meta">更新于 2026/11/28</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="203" aria-label="为热血战斗频道点赞"><span aria-hidden="true">♡</span> <span class="like-num">203</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="new">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=70" alt="季度新作观察配图：人物侧脸与柔和光影" width="800" height="500" loading="lazy">
+          <span class="card-tag">新番追击</span>
+        </div>
+        <div class="card-body">
+          <h3>季度新作观察</h3>
+          <p>每季开播两周后更新一次观察笔记，记录作品在叙事节奏、角色塑造上的表现，为中途决定弃番或转追提供参考。</p>
+          <div class="card-foot">
+            <span class="meta">更新于 2026/12/02</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="77" aria-label="为季度新作观察点赞"><span aria-hidden="true">♡</span> <span class="like-num">77</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-cat="classic">
+        <div class="card-media">
+          <img src="https://images.unsplash.com/photo-1502134249126-9f3755a50d78?auto=format&fit=crop&w=800&q=70" alt="剧场版与长片频道配图：大银幕与放映厅氛围" width="800" height="500" loading="lazy">
+          <span class="card-tag">经典补番</span>
+        </div>
+        <div class="card-body">
+          <h3>剧场版与长片</h3>
+          <p>整理适合一次性看完的剧场版动画与长篇作品，附上观看门槛说明，即使没有看过系列前作也能判断是否适合自己。</p>
+          <div class="card-foot">
+            <span class="meta">更新于 2026/11/22</span>
+            <div class="card-actions">
+              <button class="icon-btn like-btn" data-count="112" aria-label="为剧场版与长片点赞"><span aria-hidden="true">♡</span> <span class="like-num">112</span></button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WEEKLY -->
+  <section class="section" id="weekly">
+    <div class="section-head">
+      <span class="section-tag">THIS WEEK</span>
+      <h2>本周追击 · 社区正在讨论的话题</h2>
+      <p>以下内容由站内编辑与活跃同好共同整理，用于说明当前二次元圈层关注的方向。</p>
+    </div>
+    <div class="info-list">
+      <article class="info-row">
+        <div class="info-num">01</div>
+        <div>
+          <h3>续作定档消息带动老番回看热潮</h3>
+          <p>多部连载作品宣布续作档期后，91次元动漫网页的经典补番频道浏览量明显上升，不少用户开始按推荐顺序重看前作，以便衔接新一季的剧情。</p>
+        </div>
+        <span class="pill">热议中</span>
+      </article>
+      <article class="info-row">
+        <div class="info-num">02</div>
+        <div>
+          <h3>原创动画的口碑分化现象</h3>
+          <p>本季度几部原创动画在开播初期评价两极，讨论集中在剧本推进与角色动机上。社区整理了一份观看到第三集再下判断的参考建议。</p>
+        </div>
+        <span class="pill">观察中</span>
+      </article>
+      <article class="info-row">
+        <div class="info-num">03</div>
+        <div>
+          <h3>声优阵容成为选番的重要依据</h3>
+          <p>越来越多观众会先看配音阵容再决定是否追番。我们在作品条目中补充了声优信息，方便按熟悉的嗓音线索发现新的作品。</p>
+        </div>
+        <span class="pill">已更新</span>
+      </article>
+      <article class="info-row">
+        <div class="info-num">04</div>
+        <div>
+          <h3>短篇动画在通勤场景中受欢迎</h3>
+          <p>单集十分钟以内的短篇动画明显获得更多关注，尤其适合碎片时间观看。治愈日常频道为此新增了时长筛选维度。</p>
+        </div>
+        <span class="pill">新增</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <div class="band" aria-label="平台数据概览">
+    <div><strong>1260+</strong><span>动画条目整理</span></div>
+    <div><strong>38</strong><span>主题专题持续更新</span></div>
+    <div><strong>9200+</strong><span>社区同好讨论</span></div>
+    <div><strong>每日</strong><span>新内容补充节奏</span></div>
+  </div>
+
+  <!-- GUIDE -->
+  <section class="section" id="guide">
+    <div class="section-head">
+      <span class="section-tag">GUIDE</span>
+      <h2>追番指南 · 让选择变得更简单</h2>
+      <p>从决定看什么，到看完之后如何延伸，这里整理了三条实用的路径。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card">
+        <div class="card-body">
+          <h3>第一步：先确定观看场景</h3>
+          <p>是想要沉浸式地连续看完，还是只在通勤途中短暂放松？场景决定了作品长度与情绪强度的选择。91次元动漫网页在条目中标注了推荐观看场景，避免打开后才发现节奏不合。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <h3>第二步：参考题材与制作信息</h3>
+          <p>题材是筛选的第一层，制作公司与导演风格是第二层。同一题材在不同制作团队手中会呈现完全不同的气质，这些信息比单纯的高分更值得参考。</p>
+        </div>
+      </article>
+      <article class="card">
+        <div class="card-body">
+          <h3>第三步：看讨论再决定深入</h3>
+          <p>社区讨论往往能补足简介里没写清楚的内容，比如前几集节奏偏慢、某个角色在中段有明显成长。看完讨论再进入作品，会更容易理解创作者的表达意图。</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="tool-bar">
+      <button class="tool-btn" id="copyBtn" type="button"><span aria-hidden="true">🔗</span> 复制本页链接</button>
+      <button class="tool-btn" id="shareBtn" type="button"><span aria-hidden="true">✧</span> 分享给同好</button>
+      <button class="tool-btn" id="favPageBtn" type="button"><span aria-hidden="true">☆</span> 收藏本站</button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="section-head">
+      <span class="section-tag">FAQ</span>
+      <h2>常见问答</h2>
+      <p>关于91次元动漫网页的使用方式，这里集中回答最常被问到的几个问题。</p>
+    </div>
+
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">91次元动漫网页主要收录什么内容？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>平台主要整理动画作品的条目信息、观看顺序建议、主题专题与社区讨论线索。我们不做视频托管，而是帮助你把分散的信息串联起来，更快找到适合自己的作品与讨论场所。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">新番追击频道的更新频率是怎样的？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>每季度开播前会更新一次开播清单，开播后两周补充一次观察笔记，之后按作品表现不定期更新。所有条目都会标注更新时间，方便你判断信息的新鲜度。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">没有看过系列前作，可以直接看剧场版吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>大部分剧场版会给出独立的观影说明，标注是否需要前置知识。我们在剧场版与长片频道中单独列出了这一点，避免出现看到一半才发现看不懂的情况。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如何参与社区讨论与投稿？<span class="arrow" aria-hidden="true">⌄</span></button>
+        <div class="faq-a"><p>每个频道页下方都设有讨论入口，你可以针对具体作品发表观后感或补充信息。投稿入口面向所有动漫爱好者开放，内容经过整理后会以专题形式呈现，并标注贡献者。</p></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo"><span class="logo-mark" aria-hidden="true">91</span>91次元动漫网页</div>
+      <p>专注二次元动漫内容的整理与连接，提供新番追击、经典补番、治愈日常与热血战斗等频道的导航服务，帮助动漫爱好者更从容地选择下一部作品。</p>
+    </div>
+    <div class="footer-col">
+      <h4>频道入口</h4>
+      <ul>
+        <li><a href="#channels">新番追击</a></li>
+        <li><a href="#channels">经典补番</a></li>
+        <li><a href="#channels">治愈日常</a></li>
+        <li><a href="#channels">热血战斗</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>使用帮助</h4>
+      <ul>
+        <li><a href="#guide">追番指南</a></li>
+        <li><a href="#weekly">本周追击</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#intro">次元简介</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>关于内容</h4>
+      <ul>
+        <li><a href="#channels">作品条目说明</a></li>
+        <li><a href="#guide">观看顺序建议</a></li>
+        <li><a href="#weekly">专题更新记录</a></li>
+        <li><a href="#faq">社区投稿入口</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 91次元动漫网页 · 二次元内容整理与导航</span>
+    <span>内容仅供动漫爱好者交流参考</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle">分享给同好</h3>
+    <p id="modalText">把91次元动漫网页推荐给正在找下一部动画的朋友，一起交换追番清单。链接已准备好的话，直接复制即可。</p>
+    <button class="btn btn-primary" id="modalClose" type="button">我知道了</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 频道标签筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('#channelGrid .card');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var count = 0;
+      cards.forEach(function(card){
+        var match = (f === 'all' || card.getAttribute('data-cat') === f);
+        card.classList.toggle('hidden-card', !match);
+        if(match) count++;
+      });
+      showToast('已筛选出 ' + count + ' 个相关频道');
+    });
+  });
+
+  /* 点赞 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10);
+    var numEl = btn.querySelector('.like-num');
+    btn.addEventListener('click', function(){
+      var liked = btn.classList.toggle('liked');
+      numEl.textContent = liked ? base + 1 : base;
+      btn.setAttribute('aria-pressed', liked ? 'true' : 'false');
+      showToast(liked ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+
+  /* FAQ 展开折叠 */
+  var faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(function(item){
+    var q = item.querySelector('.faq-q');
+    var a = item.querySelector('.faq-a');
+    q.addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      faqItems.forEach(function(other){
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+        other.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 复制链接 */
+  var copyBtn = document.getElementById('copyBtn');
+  copyBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    function done(){
+      copyBtn.classList.add('done');
+      showToast('链接已复制，去分享给同好吧');
+      setTimeout(function(){ copyBtn.classList.remove('done'); }, 2000);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try{ document.execCommand('copy'); done(); }catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* 分享弹窗 */
+  var modalMask = document.getElementById('modalMask');
+  var shareBtn = document.getElementById('shareBtn');
+  var modalClose = document.getElementById('modalClose');
+  shareBtn.addEventListener('click', function(){
+    modalMask.classList.add('show');
+  });
+  modalClose.addEventListener('click', function(){
+    modalMask.classList.remove('show');
+    showToast('分享面板已关闭');
+  });
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask){ modalMask.classList.remove('show'); }
+  });
+
+  /* 收藏本站 */
+  var favPageBtn = document.getElementById('favPageBtn');
+  favPageBtn.addEventListener('click', function(){
+    var on = favPageBtn.classList.toggle('done');
+    favPageBtn.innerHTML = on ? '<span aria-hidden="true">★</span> 已收藏本站' : '<span aria-hidden="true">☆</span> 收藏本站';
+    showToast(on ? '已加入收藏状态' : '已取消收藏');
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "91次元动漫网页",
+  "alternateName": "91次元动漫网页 - 二次元动漫资源导航平台",
+  "url": "https://www.91ciyuan.example/",
+  "description": "91次元动漫网页是专注二次元动漫内容的导航与社区平台，提供新番追更指南、经典动画赏析、动漫资讯与同好交流入口，帮助动漫爱好者一站直达心仪次元。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "91次元动漫网页",
+    "description": "专注二次元动漫内容整理与导航的平台，覆盖新番追击、经典补番、治愈日常与热血战斗等频道。"
+  },
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.91ciyuan.example/search?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
